@@ -4,7 +4,7 @@ const pool = mysql.createPool({
     host: '127.0.0.1',
     user: 'root',
     password: '',
-    database: 'exampledb',
+    database: 'suloskaja',
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
@@ -16,7 +16,20 @@ async function selectall() {
     const [rows] = await pool.execute(query);
     return rows;
 }
+async function selectkajak() {
+    const query = 'SELECT * FROM kaja;';
+    const [rows] = await pool.execute(query);
+    return rows;
+}
+async function feltoltkaja(nev, ar, finomsag, lejaratidatum, mennyiseg) {
+    const query = 'INSERT INTO kaja (nev, ar, finomsag, lejarat, mennyiseg) VALUES (?, ?, ?, ?, ?);';
+    const [rows] = await pool.execute(query, [nev, ar, finomsag, lejaratidatum, mennyiseg]);
+    return rows;
+}
+
 //!Export
 module.exports = {
-    selectall
+    selectall,
+    selectkajak,
+    feltoltkaja
 };

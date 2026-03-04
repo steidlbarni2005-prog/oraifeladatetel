@@ -36,9 +36,39 @@ router.get('/testsql', async (request, response) => {
         });
     } catch (error) {
         response.status(500).json({
-            message: 'Ez a végpont nem működik.'
+            message: error.message
         });
     }
 });
+
+router.get('/kajaklekeres', async (request, response) => {
+    try {
+        const selectall = await database.selectkajak();
+        response.status(200).json({
+            message: 'Ez a végpont működik.',
+            results: selectall
+        });
+    } catch (error) {
+        response.status(500).json({
+            message: error.message
+        });
+    }
+});
+
+router.post('/feltoltes', upload.none(), async (request, response) => {
+    try {
+        const selectall = await database.feltoltkaja(request.body.nev, request.body.ar, request.body.finomsag, request.body.lejaratidatum, request.body.mennyiseg);
+        response.status(200).json({
+            message: 'Ez a végpont működik.',
+            results: selectall
+        });
+    } catch (error) {
+        response.status(500).json({
+            message: error.message
+        });
+    }
+
+});
+
 
 module.exports = router;

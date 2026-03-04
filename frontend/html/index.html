@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="HU">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,10 +15,17 @@
         <script src="../javascript/index.js"></script>
     </head>
     <body>
-        <div class="container-fluid">
-            <div class="row text-center">
-                <h1 class="display-1">A szerver fut.</h1>
-            </div>
-        </div>
+     
+         <form id="formfeltoltes" enctype="multipart/form-data">
+            <input type="text" name="nev" placeholder="Cím" >
+            <input type="text" name="ar" placeholder="Szerző" >
+            <input type="text" name="finomsag" placeholder="Kiadó" >
+            <input type="date" name="lejaratidatum" placeholder="Kiadás éve" >
+            <input type="text" name="mennyiseg" placeholder="Oldalszám" >
+
+            <a href="feltoltes.html">
+            <button type="button" id="submitbutton">Könyv feltöltése</button></a>
+          </form>
+        
     </body>
 </html>
